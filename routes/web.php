@@ -3,7 +3,6 @@
 use App\Http\Livewire\Auth\ConfirmResetPassword;
 use App\Http\Livewire\Auth\ForgotPassword;
 use App\Http\Livewire\Auth\Login;
-use App\Http\Livewire\Calender;
 use App\Http\Livewire\CustomerPayment;
 use App\Http\Livewire\Customers;
 use App\Http\Livewire\CustomerSort;
@@ -27,7 +26,6 @@ use App\Http\Livewire\PrintReport\PrintPurchases;
 use App\Http\Livewire\PrintReport\PrintSales;
 use App\Http\Livewire\PrintReport\PrintStocks;
 use App\Http\Livewire\PrintReport\PrintTax;
-use App\Http\Livewire\RazorpayGateway;
 use App\Http\Livewire\Reports\Daily;
 use App\Http\Livewire\Reports\Expenses;
 use App\Http\Livewire\Reports\Orders;
@@ -40,6 +38,8 @@ use App\Http\Livewire\ServiceAddComponent;
 use App\Http\Livewire\ServiceComponent;
 use App\Http\Livewire\ServiceEditComponent;
 use App\Http\Livewire\ServiceTypeComponent;
+use App\Http\Livewire\Stores\ManageStores;
+use App\Http\Livewire\Stores\StoresAdd;
 use App\Http\Livewire\Tools\MasterSettings;
 use App\Http\Livewire\UserStatusScreen;
 use App\Http\Livewire\WarehouseProducts;
@@ -51,10 +51,7 @@ use App\Http\Livewire\WarehouseStock;
 use App\Http\Livewire\WarehouseStockAdd;
 use App\Http\Livewire\WarehouseStockEdit;
 use App\Http\Livewire\WarehouseStockPreview;
-use App\Mail\ResetPassword;
-use App\Models\PasswordReset;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Str;
 
 /*
 |--------------------------------------------------------------------------
@@ -135,8 +132,13 @@ Route::group(['middleware'=>['user_auth']], function()
     });
     
     Route::prefix('customer')->group(function(){
-        Route::get('/',[Customers::class,'__invoke']);
+        Route::get('/', Customers::class);
         Route::post('/add',[Customers::class,'save']);
+    });
+    
+    Route::prefix('stores')->group(function(){
+        Route::get('/', ManageStores::class);
+        Route::get('/add',StoresAdd::class);
     });
 
 });

@@ -133,6 +133,14 @@
                         </ul>
                     </div>
                 </li>
+                <li class="nav-item {{ (Request::is('stores') || Request::is('stores/*') ? 'active open' : '') }}">
+                    <a class="nav-link {{ (Request::is('stores') || Request::is('stores/*') ? 'active' : '') }}" href="{{url('/stores')}}">
+                        <div class="icon icon-shape icon-sm text-center d-flex align-items-center justify-content-center">
+                            <i class="ni ni-money-coins text-pink text-sm opacity-10"></i>
+                        </div>
+                        <span class="nav-link-text ms-1">Stores</span>
+                    </a>
+                </li>
                 <li class="nav-item {{(Request::is('report/*') ? 'active open' : '')}}">
                     <a data-bs-toggle="collapse" href="#tasks" class="nav-link {{(Request::is('report/*') ? 'active' : '')}}" aria-controls="tasks" role="button" aria-expanded="false">
                         <div class="icon icon-shape icon-sm text-center d-flex align-items-center justify-content-center">

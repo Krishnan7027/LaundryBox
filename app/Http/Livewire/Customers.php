@@ -28,7 +28,7 @@ class Customers extends Component
             'name' => 'required|min:3',
             'mobile' => 'required|numeric',
         ]);
-
+                                                                                   
         $customer = new Customer();
         $customer->name = $this->name;
         $customer->address = $this->address;
