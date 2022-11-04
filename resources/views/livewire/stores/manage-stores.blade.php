@@ -55,17 +55,19 @@
                                     <td>
                                         <div class="avatar-group">
                                             @foreach ($store_images as $img)
-                                                <a type="button" class="avatar rounded-circle" data-bs-toggle="modal" data-bs-target="#image">
-                                                    <img alt="Image placeholder" src="{{asset($img->image)}}" class="rounded-circle h-100">
+                                                @if($img->store_id == $data->id)
+                                                <a type="button" class="avatar" data-bs-toggle="modal" data-bs-target="#image">
+                                                    <img src="{{asset($img->image)}}" class="h-100">
                                                 </a>
+                                                @endif
                                             @endforeach
                                         </div>
                                     </td>
                                     <td>
-                                        <a href="{{url('stores/view/'.$data->id)}}" type="button" class="ms-2 badge badge-xs badge-primary text-xs fw-600">
+                                        <a href="{{url('stores/view/'.$data->id)}}" type="button" class="badge badge-xs badge-primary text-xs fw-600">
                                             View
                                         </a>
-                                        <a wire:click="edit({{$data->id}})" type="button" class="badge badge-xs badge-warning fw-600 text-xs">
+                                        <a href="{{url('stores/edit/'.$data->id)}}" type="button" class="ms-2 badge badge-xs badge-warning fw-600 text-xs">
                                             Edit
                                         </a>
                                     </td>

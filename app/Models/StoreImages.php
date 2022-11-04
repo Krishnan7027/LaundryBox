@@ -8,4 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class StoreImages extends Model
 {
     use HasFactory;
+
+    protected $fillable = ['store_id', 'image'];
 }

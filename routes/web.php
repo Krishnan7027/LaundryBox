@@ -38,8 +38,10 @@ use App\Http\Livewire\ServiceAddComponent;
 use App\Http\Livewire\ServiceComponent;
 use App\Http\Livewire\ServiceEditComponent;
 use App\Http\Livewire\ServiceTypeComponent;
+use App\Http\Livewire\Stores\Edit;
 use App\Http\Livewire\Stores\ManageStores;
 use App\Http\Livewire\Stores\StoresAdd;
+use App\Http\Livewire\Stores\View;
 use App\Http\Livewire\Tools\MasterSettings;
 use App\Http\Livewire\UserStatusScreen;
 use App\Http\Livewire\WarehouseProducts;
@@ -138,7 +140,9 @@ Route::group(['middleware'=>['user_auth']], function()
     
     Route::prefix('stores')->group(function(){
         Route::get('/', ManageStores::class);
-        Route::get('/add',StoresAdd::class);
+        Route::get('/add', StoresAdd::class);
+        Route::get('/edit/{id}', Edit::class);
+        Route::get('/view/{id}', View::class);
     });
 
 });

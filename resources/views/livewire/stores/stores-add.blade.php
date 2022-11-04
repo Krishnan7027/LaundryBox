@@ -39,7 +39,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">Favicon</label>
-                                <input type="file" wire:model="favicon" class="form-control" placeholder="Browse image">
+                                <input type="file" wire:model="favicon" class="form-control">
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">Address</label>
@@ -48,47 +48,23 @@
                                     <span class="invalid-feedback">{{$message}}</span>
                                 @enderror
                             </div>
-                        </div>
-                    </div>
-                    <div class="card-body p-0">
-                        <div class="table-responsive">
-                            <table class="table align-items-center mb-0">
-                                <thead class="bg-light">
-                                    <tr>
-                                        <th class="text-uppercase text-secondary text-xs opacity-7">#</th>
-                                        <th class="text-uppercase text-secondary text-xs opacity-7 ps-3"></th>
-                                        <th class="text-uppercase text-secondary text-xs opacity-7 ps-3"></th>
-                                        <th class="text-secondary opacity-7"></th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                        @foreach ($var as $key => $row)
-                                            <tr>
-                                                <td>
-                                                    <p class="text-sm px-3 mb-0">{{$loop->index+1}}</p>
-                                                </td>
-                                                <td class="align-middle text-center">
-                                                    <input type="file" class="form-control @error('image.'.$key) is-invalid @enderror" wire:model="image.{{$key}}">
-                                                    @error('image.'.$key)
-                                                        <span class="invalid-feedback">{{$message}}</span>
-                                                    @enderror
-                                                </td>
-                                                <td class="align-middle">
-                                                    <a href="#" wire:click.prevent="remove({{$key}})" class="text-danger fw-600 px-10">
-                                                        <i class="fa fa-times"></i>
-                                                    </a>
-                                                </td>
-                                            </tr>  
-                                        @endforeach
-                                </tbody>
-                            </table>
-                            <div class="footer-button px-5">
-                                <a href="#" wire:click.prevent="add" class="badge badge-xs badge-success fw-600 text-xs">Add image</a>
+                            <div class="col-md-6">
+                                <label class="form-label">Image</label>
+                                <input type="file" class="form-control" wire:model="image" multiple>
+                            </div>
+                            <div class="col-md-6">
+                            </div>
+                            <div class="col-md-6">
+                                <div wire:loading wire:target="image">Uploading...</div>
+                                @if ($image)
+                                    @foreach ($image as $img)
+                                            <img src="{{ $img->temporaryUrl() }}" class="img-thumbnail" width="50" height="50">
+                                    @endforeach
+                                @endif
                             </div>
                         </div>
                     </div>
-                    <hr>
-                    <div class="card-footer p-2 mx-2">
+                    <div class="card-footer p-3 mx-2">
                         <div class="d-flex align-items-center justify-content-between">
                             <div>
                                 <button type="reset" class="btn btn-secondary">Cancel</button>

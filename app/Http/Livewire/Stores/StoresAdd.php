@@ -5,9 +5,9 @@ namespace App\Http\Livewire\Stores;
 use App\Models\Store;
 use App\Models\StoreImages;
 use Illuminate\Support\Facades\Hash;
-use Livewire\Component;
 use Livewire\WithFileUploads;
 use Intervention\Image\Facades\Image;
+use Livewire\Component;
 
 class StoresAdd extends Component
 {
@@ -25,27 +25,13 @@ class StoresAdd extends Component
         return view('livewire.stores.stores-add');
     }
 
-    public function add()
-    {
-        array_push($this->var, $this->counter);
-        $this->image[$this->counter] = null;
-        $this->counter++;
-    }
-
-    public function remove($counter)
-    {                                       
-        unset($this->var[$counter]);
-        unset($this->image[$counter]);
-        return $counter--;
-    }
-
     public function save()
     {
         $this->validate([
             'name' => 'required|min:3',
             'email' => 'required|email',
             'password' => 'required',
-            'image.*' => 'required'
+            'image.*' => 'required|image'
         ]);
 
         if ($this->image == []) {
@@ -72,28 +58,34 @@ class StoresAdd extends Component
             }
             $store->save();
 
-            foreach ($this->image as $key => $value) {
-                $store_image = new StoreImages();
-                $store_image->store_id = $store->id;
-                if ($value) {
-                    $file = $value;
-                    $filename = time() . '.' . $file->getClientOriginalExtension();
-                    $path = 'uploads/store_image/' . $store->id . '/';
+            if($this->image)
+            {
+                foreach($this->image as $row)
+                {
+
+                    $name=uniqid().'.'.$row->getClientOriginalExtension();
+                    $path = 'uploads/store_image/';
+
                     if (!file_exists($path)) {
-                        mkdir($path, 0777, true);
+                            mkdir($path, 0777, true);
                     }
-                    $imagefile = Image::make($file->getRealPath());
-                    $imagefile->save($path . $filename);
-                    $store_image->image = $path . $filename;
+
+                    Image::make($row->getRealPath())->resize(100,100)->save($path.$name,100);
+
+                    $file=new StoreImages();
+                    $file->store_id=$store->id;
+                    $file->image=$path.$name;
+                    $file->save();
                 }
-                $store_image->save();
             }
+
             $this->reset();
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'success',
-                'message' => 'Customer added Successfully!'
+                'message' => 'Store added Successfully!'
             ]);
-            $this->redirect('stores');
+            return redirect('stores');
         }
     }
 }
+                        
