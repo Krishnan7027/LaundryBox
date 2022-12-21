@@ -40,7 +40,7 @@ class OrderComponent extends Component
     }
 
     public function mount(){
-            $this->flag=false;
+        $this->flag=false;
         $this->payment_type=1;
         $this->amount_paid=null;
         $this->payments = OrderPayments::latest()->get();
